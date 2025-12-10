@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arkadaşım İçin Süper Site - Full Oyun Paketi!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* İnter Fontu */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+        .tab-button.active {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            background-image: linear-gradient(to right, #4f46e5, #8b5cf6);
+            color: white !important;
+        }
+        .tab-button:not(.active):hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+        .portfolio-card {
+            transition: transform 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+        }
+        .portfolio-card:hover {
+            transform: translateY(-5px) rotateX(2deg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        /* XOX Tahtası */
+        .xox-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            width: 150px; /* Küçük yaptık, responsive olması için */
+            height: 150px;
+            border: 2px solid #3b82f6;
+            margin: 20px auto;
+        }
+        .xox-cell {
+            border: 1px solid #3b82f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.2s;
+        }
+        .xox-cell:hover:empty {
+            background-color: #eff6ff;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 bg-gray-50">
+
+    <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-6 md:p-10">
+
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-fuchsia-500 animate-pulse">
+                &lt;EMRE BERBERCİ&gt;
+            </h1>
+            <p class="text-gray-600 mt-2 text-lg">Hoş geldin! Bu site senin ruh halini yansıtıyor.</p>
+        </header>
+
+<nav class="flex justify-between space-x-2 mb-10 p-2 bg-gray-100 rounded-full shadow-inner w-full">
+    <button id="portfolio-tab" onclick="switchTab('portfolio')"
+            class="tab-button active flex-1 flex items-center justify-center text-center py-3 text-sm font-semibold text-gray-700 rounded-full transition-all duration-300 bg-white">
+        <i data-lucide="user" class="w-5 h-5 mr-1"></i> Portfolyo
+    </button>
+    <button id="gallery-tab" onclick="switchTab('gallery')"
+            class="tab-button flex-1 flex items-center justify-center text-center py-3 text-sm font-semibold text-gray-700 rounded-full transition-all duration-300">
+        <i data-lucide="image" class="w-5 h-5 mr-1"></i> Galeri
+    </button>
+    <button id="games-list-tab" onclick="switchTab('games-list')"
+            class="tab-button flex-1 flex items-center justify-center text-center py-3 text-sm font-semibold text-gray-700 rounded-full transition-all duration-300">
+        <i data-lucide="gamepad" class="w-5 h-5 mr-1"></i> Oyun Salonu
+    </button>
+</nav>
+
+        <main id="content-area">
+
+            <section id="portfolio" class="tab-content transition-opacity duration-500">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="md:col-span-2 p-8 bg-indigo-500 text-white rounded-3xl shadow-xl portfolio-card">
+                        <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                            <img style="object-fit: cover; width: 120px; height: 120px;" src="./Galeri/emreh.jpeg" alt="Profil Resmi"
+                                    class="w-32 h-32 rounded-full border-4 border-white shadow-2xl transition-all duration-500 hover:scale-105">
+                            <div>
+                                <h2 class="text-3xl font-bold">Emre</h2>
+                                <p class="text-indigo-200 mt-1">Gerçek Hayatta Otopark</p>
+                                <p class="mt-4 text-indigo-100">
+                                    Halı saha ücreti + sonrasında çay karşılığında orta saha oynanır
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-purple-500 text-white rounded-3xl shadow-xl transform hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-2xl font-bold mb-4 flex items-center"><i data-lucide="mail" class="w-6 h-6 mr-2"></i> İLETİŞİM  </h3>
+                        <ul class="space-y-3 text-purple-100">
+                            <li><i data-lucide="at-sign" class="inline w-4 h-4 mr-2"></i> 19emreberberci05@gmail.com</li>
+                            <li><i data-lucide="instagram" class="inline w-4 h-4 mr-2"></i> emreberberci7</li>
+                        </ul>
+                        <button class="mt-5 w-full bg-white text-purple-600 font-bold py-2 rounded-full transition-all duration-300 hover:bg-purple-100 hover:shadow-lg">
+                            Rahatsız Etme
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="gallery" class="tab-content hidden transition-opacity duration-500">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2">🖼️ Galeri Paneli</h2>
+                
+                <div class="bg-indigo-50 p-6 rounded-2xl shadow-inner mb-8">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-4">Yeni Resim Ekle (URL Kullan)</h3>
+                    <div class="space-y-4">
+                        <input id="image-url" type="url" placeholder="Görsel URL'si (ör: https://placehold.co/400x300)"
+                                class="w-full p-3 border border-indigo-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+                        <input id="image-description" type="text" placeholder="Açıklama/Başlık"
+                                class="w-full p-3 border border-indigo-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+                        <button onclick="addImageToGallery()"
+                                class="w-full bg-indigo-600 text-white font-bold py-3 rounded-xl hover:bg-indigo-700 transition duration-200 transform hover:scale-[1.01] shadow-md">
+                            Galeriye Yükle!
+                        </button>
+                    </div>
+                </div>
+
+                <p id="gallery-status" class="text-center text-indigo-500 my-4 text-sm font-medium">Resimler yükleniyor...</p>
+                <div id="gallery-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    </div>
+            </section>
+
+            <section id="games-list" class="tab-content hidden transition-opacity duration-500">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2">🕹️ Oyun Salonu (4 Yeni Oyun)</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <div class="p-6 bg-red-50 rounded-2xl shadow-xl">
+                        <h3 class="text-2xl font-bold text-red-600 mb-4 flex items-center"><i data-lucide="x" class="w-6 h-6 mr-2"></i> XOX (Tic-Tac-Toe)</h3>
+                        <p id="xox-status" class="text-center font-semibold mb-2 text-gray-700">Başlamak İçin Kareye Tıkla!</p>
+                        <div id="xox-board" class="xox-board mx-auto">
+                            <div class="xox-cell" data-index="0" onclick="handleXoxClick(this)"></div>
+                            <div class="xox-cell" data-index="1" onclick="handleXoxClick(this)"></div>
+                            <div class="xox-cell" data-index="2" onclick="handleXoxClick(this)"></div>
+                            <div class="xox-cell" data-index="3" onclick="handleXoxClick(this)"></div>
+                            <div class="xox-cell" data-index="4" onclick="handleXoxClick(this)"></div>
+                            <div class="xox-cell" data-index="5" onclick="handleXoxClick(this)"></div>
+                            <div class="xox-cell" data-index="6" onclick="handleXoxClick(this)"></div>
+                            <div class="xox-cell" data-index="7" onclick="handleXoxClick(this)"></div>
+                            <div class="xox-cell" data-index="8" onclick="handleXoxClick(this)"></div>
+                        </div>
+                        <button onclick="resetXoxGame()" class="mt-4 w-full bg-red-500 text-white font-bold py-2 rounded-lg hover:bg-red-600 transition">Yeniden Oyna</button>
+                    </div>
+
+                    <div class="p-6 bg-yellow-50 rounded-2xl shadow-xl">
+                        <h3 class="text-2xl font-bold text-yellow-600 mb-4 flex items-center"><i data-lucide="bomb" class="w-6 h-6 mr-2"></i> Mayın Tarlası</h3>
+                        <canvas id="minesweeper-canvas" width="200" height="200" class="border border-yellow-300 mx-auto block rounded-lg"></canvas>
+                    </div>
+
+<div class="p-6 bg-green-50 rounded-2xl shadow-xl">
+    <h3 class="text-2xl font-bold text-green-600 mb-4 flex items-center"><i data-lucide="brick-wall" class="w-6 h-6 mr-2"></i> Breakout (Arkanoid)</h3>
+    <p id="breakout-status" class="text-center font-semibold mb-2 text-gray-700">Başlamak için tıkla, ok tuşlarıyla kontrol et!</p>
+    <canvas id="breakout-canvas" width="500" height="300" class="border border-green-300 mx-auto block rounded-lg"></canvas>
+    <button onclick="startBreakoutGame()" class="mt-4 w-full bg-green-500 text-white font-bold py-2 rounded-lg hover:bg-green-600 transition">Başlat / Yeniden Oyna</button>
+</div>
+
+                    <div class="p-6 bg-blue-50 rounded-2xl shadow-xl">
+                        <h3 class="text-2xl font-bold text-blue-600 mb-4 flex items-center"><i data-lucide="lightbulb" class="w-6 h-6 mr-2"></i> Simon Says</h3>
+                        <p id="simon-status" class="text-center font-semibold mb-2 text-gray-700">Sırayı Ezberle!</p>
+                        <div id="simon-game" class="flex flex-wrap w-32 h-32 mx-auto justify-center items-center">
+                            <div id="simon-0" onclick="simonSaysUserClick(0)" class="w-1/2 h-1/2 bg-blue-300 hover:bg-blue-400 transition duration-150 cursor-pointer rounded-tl-full"></div>
+                            <div id="simon-1" onclick="simonSaysUserClick(1)" class="w-1/2 h-1/2 bg-red-300 hover:bg-red-400 transition duration-150 cursor-pointer rounded-tr-full"></div>
+                            <div id="simon-2" onclick="simonSaysUserClick(2)" class="w-1/2 h-1/2 bg-yellow-300 hover:bg-yellow-400 transition duration-150 cursor-pointer rounded-bl-full"></div>
+                            <div id="simon-3" onclick="simonSaysUserClick(3)" class="w-1/2 h-1/2 bg-green-300 hover:bg-green-400 transition duration-150 cursor-pointer rounded-br-full"></div>
+                        </div>
+                        <button onclick="startSimonSays()" class="mt-4 w-full bg-blue-500 text-white font-bold py-2 rounded-lg hover:bg-blue-600 transition">Başlat</button>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="custom-alert-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white p-6 rounded-xl shadow-2xl max-w-sm w-full transform transition-all duration-300 scale-95" id="alert-content-box">
+            <h4 id="alert-title" class="text-xl font-bold mb-3 text-gray-800">Başlık</h4>
+            <p id="alert-message" class="text-gray-600 mb-4">Mesaj içeriği.</p>
+            <button onclick="alertModal.hide()" class="w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition">
+                Tamam
+            </button>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        // ===================================
+        // Genel Başlangıç
+        // ===================================
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            switchTab('portfolio');
+            loadGallery(); // Galeri verilerini yükle
+        });
+
+        // ===================================
+        // Sekme Yönetimi
+        // ===================================
+        function switchTab(tabId) {
+            const tabs = ['portfolio', 'gallery', 'games-list'];
+            tabs.forEach(id => {
+                const tabElement = document.getElementById(id);
+                const buttonElement = document.getElementById(`${id}-tab`);
+
+                if (id === tabId) {
+                    tabElement.classList.remove('hidden', 'opacity-0');
+                    tabElement.classList.add('block', 'opacity-100');
+                    buttonElement.classList.add('active');
+                    
+                    // Oyun sekmesine geçildiğinde Breakout ve Mayın Tarlası canvas'larını resetle
+                    if (id === 'games-list') {
+                        // Basit bir temizlik
+                        resetBreakoutCanvas(); 
+
+                    }
+                } else {
+                    tabElement.classList.add('hidden', 'opacity-0');
+                    tabElement.classList.remove('block', 'opacity-100');
+                    buttonElement.classList.remove('active');
+                }
+            });
+        }
+
+        // ===================================
+        // Özel Alert Modalı
+        // ===================================
+        const alertModal = {
+            modal: document.getElementById('custom-alert-modal'),
+            title: document.getElementById('alert-title'),
+            message: document.getElementById('alert-message'),
+            show: (titleText, messageText) => {
+                alertModal.title.textContent = titleText;
+                alertModal.message.textContent = messageText;
+                alertModal.modal.classList.remove('hidden');
+                alertModal.modal.classList.add('flex');
+            },
+            hide: () => {
+                alertModal.modal.classList.add('hidden');
+                alertModal.modal.classList.remove('flex');
+            }
+        };
+
+        // ===================================
+        // GALERİ MANTIĞI (Kalıcı Depolama/LocalStorage)
+        // ===================================
+        const STORAGE_KEY = "galleryImages";
+
+        function loadGallery() {
+            const container = document.getElementById("gallery-container");
+            container.innerHTML = "";
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+            document.getElementById("gallery-status").textContent = saved.length === 0 
+                ? "Henüz resim yok. İlk resmi sen ekle!" 
+                : `Galeri başarıyla yüklendi (${saved.length} adet).`;
+
+            saved.forEach(item => {
+                addImageCard(item.url, item.desc, false);
+            });
+        }
+
+        function addImageCard(url, desc, save) {
+            const container = document.getElementById("gallery-container");
+            const imgCard = document.createElement("div");
+            imgCard.className = "bg-white rounded-xl shadow-md p-3 hover:shadow-xl transition";
+
+            imgCard.innerHTML = `
+                <img src="${url}" onerror="this.onerror=null;this.src='https://placehold.co/400x300/a78bfa/ffffff?text=Yüklenemedi';" 
+                     class="w-full h-40 object-cover rounded-lg mb-2">
+                <p class="text-center text-gray-700 font-medium">${desc || "Açıklama yok"}</p>
+                <button class="mt-2 bg-red-500 text-white px-3 py-1 rounded-lg w-full hover:bg-red-600 transition" 
+                        onclick="deleteImage(this, '${url}')">
+                    Sil
+                </button>
+            `;
+
+            container.prepend(imgCard);
+
+            if (save) {
+                const items = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+                items.push({ url, desc });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+                alertModal.show("Başarılı!", "Resim kalıcı olarak eklendi.");
+            }
+        }
+
+        function addImageToGallery() {
+            const url = document.getElementById("image-url").value.trim();
+            const desc = document.getElementById("image-description").value.trim();
+
+            if (!url) {
+                alertModal.show("Hata", "Lütfen bir resim URL'si gir, boş yapma.");
+                return;
+            }
+
+            addImageCard(url, desc, true);
+
+            document.getElementById("image-url").value = "";
+            document.getElementById("image-description").value = "";
+        }
+
+        window.deleteImage = function(button, url) {
+            button.parentElement.remove();
+            let items = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            items = items.filter(item => item.url !== url);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+
+            const container = document.getElementById("gallery-container");
+            if (container.children.length === 0) {
+                document.getElementById("gallery-status").textContent = "Henüz resim yok. İlk resmi sen ekle!";
+            }
+        }
+
+        // ===================================
+        // 3.1. XOX (Tic-Tac-Toe) MANTIĞI
+        // ===================================
+        let xoxBoardState = ['', '', '', '', '', '', '', '', ''];
+        let currentPlayer = 'X';
+        let gameActiveXox = true;
+        const xoxStatus = document.getElementById('xox-status');
+        const winningConditions = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // Satırlar
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // Sütunlar
+            [0, 4, 8], [2, 4, 6]             // Çaprazlar
+        ];
+
+        function handleXoxClick(cell) {
+            const clickedCellIndex = parseInt(cell.getAttribute('data-index'));
+
+            if (xoxBoardState[clickedCellIndex] !== '' || !gameActiveXox) {
+                return;
+            }
+
+            xoxBoardState[clickedCellIndex] = currentPlayer;
+            cell.innerHTML = currentPlayer;
+            cell.style.color = currentPlayer === 'X' ? '#1d4ed8' : '#b91c1c'; // Mavi veya Kırmızı
+
+            checkXoxWinner();
+        }
+
+        function checkXoxWinner() {
+            let roundWon = false;
+            for (let i = 0; i < winningConditions.length; i++) {
+                const winCondition = winningConditions[i];
+                let a = xoxBoardState[winCondition[0]];
+                let b = xoxBoardState[winCondition[1]];
+                let c = xoxBoardState[winCondition[2]];
+
+                if (a === '' || b === '' || c === '') {
+                    continue;
+                }
+                if (a === b && b === c) {
+                    roundWon = true;
+                    break;
+                }
+            }
+
+            if (roundWon) {
+                xoxStatus.innerHTML = `Oyuncu ${currentPlayer} KAZANDI! 🏆`;
+                gameActiveXox = false;
+                return;
+            }
+
+            let roundDraw = !xoxBoardState.includes('');
+            if (roundDraw) {
+                xoxStatus.innerHTML = 'Oyun Berabere! 🤝';
+                gameActiveXox = false;
+                return;
+            }
+
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            xoxStatus.innerHTML = `Sıra: Oyuncu ${currentPlayer}`;
+        }
+
+        function resetXoxGame() {
+            gameActiveXox = true;
+            currentPlayer = 'X';
+            xoxBoardState = ['', '', '', '', '', '', '', '', ''];
+            xoxStatus.innerHTML = 'Başlamak İçin Kareye Tıkla!';
+            document.querySelectorAll('.xox-cell').forEach(cell => {
+                cell.innerHTML = '';
+                cell.style.color = '';
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', resetXoxGame); // Sayfa yüklenince oyunu başlat
+
+    
+      
+    
+
+        // ===================================
+        // 3.3. BREAKOUT (Arkanoid) MANTIĞI (Sadece Canvas Temizliği)
+        // ===================================
+        function resetBreakoutCanvas() {
+            const canvas = document.getElementById('breakout-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ecfdf5'; // Yeşile çalan temiz alan
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#10b981';
+            ctx.font = '20px Inter';
+            ctx.fillText('Breakout Oyunu', 20, 110);
+        }
+        
+        function resetBreakout() {
+             resetBreakoutCanvas();
+             alertModal.show('Breakout', 'Oyun mantığı şu an sadece başlangıç aşamasındadır.');
+        }
+
+
+        // ===================================
+        // 3.4. SIMON SAYS MANTIĞI
+        // ===================================
+        let simonSequence = [];
+        let playerSequence = [];
+        let simonActive = false;
+        let simonLevel = 1;
+        const simonStatus = document.getElementById('simon-status');
+        const simonColors = ['#60a5fa', '#f87171', '#facc15', '#10b981']; // Mavi, Kırmızı, Sarı, Yeşil
+        const simonElements = [
+            document.getElementById('simon-0'),
+            document.getElementById('simon-1'),
+            document.getElementById('simon-2'),
+            document.getElementById('simon-3')
+        ];
+
+        function startSimonSays() {
+            if (simonActive) return;
+            simonActive = true;
+            simonSequence = [];
+            simonLevel = 1;
+            simonStatus.innerHTML = 'Yeni Oyun Başladı. Hazır Ol!';
+            setTimeout(nextSimonSequence, 1000);
+        }
+
+        function nextSimonSequence() {
+            playerSequence = [];
+            simonStatus.innerHTML = `Seviye: ${simonLevel}`;
+            
+            // Sıraya yeni bir renk ekle
+            simonSequence.push(Math.floor(Math.random() * 4)); 
+            
+            playSimonSequence(0);
+        }
+
+        function playSimonSequence(index) {
+            if (index >= simonSequence.length) {
+                simonStatus.innerHTML = 'Şimdi Senin Sıran...';
+                return;
+            }
+
+            const elementIndex = simonSequence[index];
+            const element = simonElements[elementIndex];
+            
+            // Işığı yak
+            const originalColor = element.style.backgroundColor;
+            element.style.backgroundColor = simonColors[elementIndex]; 
+            
+            setTimeout(() => {
+                // Işığı söndür
+                element.style.backgroundColor = originalColor;
+                
+                // Bir sonraki adıma geç
+                setTimeout(() => playSimonSequence(index + 1), 200); 
+            }, 500); // 0.5 saniye yanık kalır
+        }
+
+        window.simonSaysUserClick = function(index) {
+            if (!simonActive || simonSequence.length === 0 || playerSequence.length >= simonSequence.length) return;
+
+            playerSequence.push(index);
+            
+            // Tıklanan rengi anlık yak
+            const element = simonElements[index];
+            const originalColor = element.style.backgroundColor;
+            element.style.backgroundColor = simonColors[index]; 
+            setTimeout(() => element.style.backgroundColor = originalColor, 100); 
+
+            checkSimonSays();
+        }
+
+        function checkSimonSays() {
+            const currentClickIndex = playerSequence.length - 1;
+            
+            // Yanlış mı?
+            if (playerSequence[currentClickIndex] !== simonSequence[currentClickIndex]) {
+                simonStatus.innerHTML = `YANLIŞ! Puanın: ${simonLevel - 1}. Tekrar Başla.`;
+                simonActive = false;
+                alertModal.show('Kaybettin!', `Sırayı karıştırdın. Seviye: ${simonLevel - 1}`);
+                return;
+            }
+
+            // Sıra tamamlandı mı?
+            if (playerSequence.length === simonSequence.length) {
+                simonLevel++;
+                simonStatus.innerHTML = 'Doğru! Yeni Seviyeye Geçiliyor...';
+                setTimeout(nextSimonSequence, 1500); 
+            }
+        }
+    </script>
+    <script src="breakout.js"></script>
+    <script src="minesweeper.js"></script>
+</body>
+</html>
